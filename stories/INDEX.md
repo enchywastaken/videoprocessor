@@ -6,9 +6,9 @@ story may have ordered child-task IDs as defined below.
 
 ## Registry state
 
-- Last assigned root story: `VP-0242`
-- Next root story number: `VP-0243`
-- Total indexed items: 259
+- Last assigned root story: `VP-0243`
+- Next root story number: `VP-0244`
+- Total indexed items: 260
 
 ## Story locations
 
@@ -305,6 +305,7 @@ they must not contain requirements that are absent from this file.
 | VP-0240 | In Progress | Preserve HDR tone mapping while reducing peak analysis cost |
 | VP-0241 | Backlog | Automatically recover a stalled renderer restart after HDMI resync |
 | VP-0242 | Backlog | Review CPU worker spikes and steady-state queue waits at 24 fps |
+| VP-0243 | Backlog | Investigate madVR CBuffered startup continuity and repeatable video delay |
 
 ## Codex story workflow
 
