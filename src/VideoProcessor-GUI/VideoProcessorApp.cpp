@@ -16,12 +16,14 @@ extern "C" {
 #include <VideoProcessorDlg.h>
 #include <VideoConversionOverride.h>
 #include <HelpDialog.h>
+#include <DebugLog.h>
 
 #include "VideoProcessorApp.h"
+using namespace std;
 
 
 BEGIN_MESSAGE_MAP(CVideoProcessorApp, CWinAppEx)
-	ON_COMMAND(ID_HELP, &CWinApp::OnHelp)
+	//ON_COMMAND(ID_HELP, &CWinApp::OnHelp)
 END_MESSAGE_MAP()
 
 
@@ -41,6 +43,9 @@ BOOL CVideoProcessorApp::InitInstance()
 #ifdef _DEBUG
 	av_log_set_level(AV_LOG_TRACE);
 #endif
+
+	// Initialize async debug logger
+	DEBUGLOG_INIT();
 
 	CHelpDialog help;
 	CVideoProcessorDlg dlg;
@@ -92,6 +97,15 @@ BOOL CVideoProcessorApp::InitInstance()
 				dlg.SetQueueSize(pArgs[i + 1]);
 			}
 
+
+			// /set_queue "[useless with mini, up to 4 on Quad.. I mean, it is 'Quad'... ]"
+			if (wcscmp(pArgs[i], L"/capture_device") == 0 && (i + 1) < iNumOfArgs)
+			{
+				dlg.SetCaptureDevice(pArgs[i + 1]);
+				
+			}
+
+
 			// /frame_offset [value|"auto"]
 			if (wcscmp(pArgs[i], L"/frame_offset") == 0 && (i + 1) < iNumOfArgs)
 			{
@@ -112,6 +126,11 @@ BOOL CVideoProcessorApp::InitInstance()
 
 				if (wcscmp(pArgs[i + 1], L"V210_TO_P010") == 0)
 				{
+					videoConversionOverride = VideoConversionOverride::VIDEOCONVERSION_V210_TO_P010;
+				}
+				else if (wcscmp(pArgs[i + 1], L"UYVY_TO_P010") == 0)
+				{
+					// UYVY_TO_P010 is an alias for V210_TO_P010 (smart auto-detection)
 					videoConversionOverride = VideoConversionOverride::VIDEOCONVERSION_V210_TO_P010;
 				}
 				else
@@ -234,6 +253,10 @@ BOOL CVideoProcessorApp::InitInstance()
 				{
 					dsssTimeMethod = DirectShowStartStopTimeMethod::DS_SSTM_CLOCK_SMART;
 				}
+				else if (wcscmp(pArgs[i + 1], L"CLOCK_SMART2") == 0)
+				{
+					dsssTimeMethod = DirectShowStartStopTimeMethod::DS_SSTM_CLOCK_SMART2;
+				}
 				else if (wcscmp(pArgs[i + 1], L"CLOCK_THEO") == 0)
 				{
 					dsssTimeMethod = DirectShowStartStopTimeMethod::DS_SSTM_CLOCK_THEO;
@@ -245,6 +268,14 @@ BOOL CVideoProcessorApp::InitInstance()
 				else if (wcscmp(pArgs[i + 1], L"THEO_THEO") == 0)
 				{
 					dsssTimeMethod = DirectShowStartStopTimeMethod::DS_SSTM_THEO_THEO;
+				}
+				else if (wcscmp(pArgs[i + 1], L"RATIONAL_RATIONAL") == 0)
+				{
+					dsssTimeMethod = DirectShowStartStopTimeMethod::DS_SSTM_RATIONAL_RATIONAL;
+				}
+				else if (wcscmp(pArgs[i + 1], L"CLOCK_RATIONAL") == 0)
+				{
+					dsssTimeMethod = DirectShowStartStopTimeMethod::DS_SSTM_CLOCK_RATIONAL;
 				}
 				else if (wcscmp(pArgs[i + 1], L"CLOCK_NONE") == 0)
 				{
@@ -334,7 +365,7 @@ BOOL CVideoProcessorApp::InitInstance()
 					transferFunction = DXVA_VideoTransferFunction::DXVA_VideoTransFunc_28;
 				}
 
-				else if (wcscmp(pArgs[i + 1], L"LINEAR_RGB") == 0)
+				if (wcscmp(pArgs[i + 1], L"LINEAR_RGB") == 0)
 				{
 					transferFunction = DXVA_VideoTransferFunction::DXVA_VideoTransFunc_10;
 				}
@@ -463,6 +494,20 @@ BOOL CVideoProcessorApp::InitInstance()
 
 				dlg.DefaultRendererPrimaries(primaries);
 			}
+
+
+			// hide the UI except the video window
+			if (wcscmp(pArgs[i], L"/noui") == 0 || wcscmp(pArgs[i], L"/czeddie") == 0)
+			{
+				dlg.HideUI();
+			}
+
+			// start minimized
+			if (wcscmp(pArgs[i], L"/startminimized") == 0)
+			{
+				dlg.StartMinimized();
+			}
+
 		}
 
 		// Set set ourselves to high prio.
@@ -493,8 +538,39 @@ BOOL CVideoProcessorApp::InitInstance()
 
 	CoUninitialize();
 
+	// Shutdown async debug logger
+	DEBUGLOG_SHUTDOWN();
+
 	return FALSE;
 }
+
+// Function to check if a CString contains only numeric characters
+bool is_number(const CString& str) {
+	for (int i = 0; i < str.GetLength(); i++) {
+		if (!_istdigit(str[i])) { // Check if character is not a digit
+			return false;
+		}
+	}
+	return !str.IsEmpty(); // Ensure it's not an empty string
+}
+
+/*// Function to split CString into a vector of integers with validation
+std::vector<int> split_cstring_ints(const CString& input, const CString& delimiter = _T(",")) {
+	std::vector<int> numbers;
+	int curPos = 0;
+	CString token = input.Tokenize(delimiter, curPos);
+
+	while (!token.IsEmpty()) {
+		if (!is_number(token)) { // Validation check
+			return {}; // Return empty vector if invalid token found
+		}
+		numbers.push_back(_ttoi(token)); // Convert CString to int
+		token = input.Tokenize(delimiter, curPos);
+	}
+
+	return numbers;
+}
+*/
 
 
 // Only here for debugging purposes where the application is compiled as a console application.

@@ -180,14 +180,15 @@ BEGIN
     LTEXT           "Fullscreen mode",IDC_STATIC,372,289,56,11
 END
 
-IDD_HELP_DIALOG DIALOGEX 0, 0, 249, 408
+IDD_HELP_DIALOG DIALOGEX 0, 0, 241, 469
 STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Help"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
-    LTEXT           "Start fullscreen\n/fullscreen\n\nSet Fullscreen mode to windowed\n/windowedfullscreenmode\n\nSet renderer\n/renderer ""name""\n\nSet queue size\n/queue_size [value|32]\n\nSet frame offset\n/frame_offset [value|auto]\n\nEnable video conversion overrides\n/video_conversion V210_TO_P010",IDC_STATIC,7,7,144,137,SS_NOPREFIX
-    LTEXT           "Set container colorspace\n/container_colorspace\nBT2020\nP3_D65\nP3_DCI\nP3_D60\nREC709\nREC601_525\nREC601_625\n\nSet HDR color space\n/hdr_colorspace\nFOLLOW_INPUT\nFOLLOW_INPUT_LLDV\nFOLLOW_CONTAINER\nBT2020\nP3\nREC709",IDC_STATIC,7,146,115,150
-    LTEXT           "Set HDR luminance\n/hdr_luminance\nFOLLOW_INPUT\nFOLLOW_INPUT_LLDV\nHDR_LUMINANCE_USER\n\nSet renderer start-stop time method\n/renderer_start_stop_time_method\nCLOCK_SMART\nCLOCK_THEO\nCLOCK_CLOCK\nTHEO_THEO\nCLOCK_NONE\nTHEO_NONE\nNONE",IDC_STATIC,7,281,126,120
+    LTEXT           "Start fullscreen\n/fullscreen\n\nSet Fullscreen mode to windowed\n/windowedfullscreenmode\n\nSet capture device\n/capture_device ""name""\n\nSet renderer\n/renderer ""name""",IDC_STATIC,7,7,106,105,SS_NOPREFIX
+    LTEXT           "Set queue size\n/queue_size [value|32]\n\nHide UI/Only Video\n/noui\n\nMinimized on start\n/startminimized\n\nSet frame offset\n/frame_offset [value|auto]",IDC_STATIC,7,113,99,77,SS_NOPREFIX
+    LTEXT           "Set container colorspace\n/container_colorspace\nBT2020\nP3_D65\nP3_DCI\nP3_D60\nREC709\nREC601_525\nREC601_625\n\nSet HDR color space\n/hdr_colorspace\nFOLLOW_INPUT\nFOLLOW_INPUT_LLDV\nFOLLOW_CONTAINER\nBT2020\nP3\nREC709",IDC_STATIC,7,185,115,150
+    LTEXT           "Set HDR luminance\n/hdr_luminance\nFOLLOW_INPUT\nFOLLOW_INPUT_LLDV\nHDR_LUMINANCE_USER\n\nSet renderer start-stop time method\n/renderer_start_stop_time_method\nCLOCK_SMART\nCLOCK_THEO\nCLOCK_CLOCK\nTHEO_THEO\nCLOCK_NONE\nTHEO_NONE\nNONE",IDC_STATIC,7,339,126,120
     LTEXT           "Set nominal range\n/renderer_nominal_range\nFULL\nLIMITED\nSMALL",IDC_STATIC,134,7,97,42
     LTEXT           "Set transfer function\n/renderer_transfer_function\nAUTO\nPQ\nREC709\nBT2020_CONST\nGAMMA_1.8\nGAMMA_2.0\nGAMMA_2.2\nGAMMA_2.6\nGAMMA_2.8\nLINEAR_RGB\n204M\n8BIT_GAMMA_2.2\nLOG_100_1\nLOG_316_1\nREC709\nBT2020\nHYBRID_LOG_GAMMA",IDC_STATIC,134,53,101,155
     LTEXT           "Set transfer matrix\n/renderer_transfer_matrix\nAUTO\nBT2020_10\nBT2020_12\nBT709\nBT601\n240M\nFCC\nYCgCo\n\nSet primaries\n/renderer_primaries\nAUTO\nBT2020\nDCI-P3\nBT709\nNTSC_SYSM\nNTSC_SYSBG\nCIE1931_ZYX\nACES",IDC_STATIC,132,214,102,176
@@ -212,9 +213,9 @@ BEGIN
     IDD_HELP_DIALOG, DIALOG
     BEGIN
         LEFTMARGIN, 7
-        RIGHTMARGIN, 242
+        RIGHTMARGIN, 234
         TOPMARGIN, 7
-        BOTTOMMARGIN, 401
+        BOTTOMMARGIN, 462
     END
 END
 #endif    // APSTUDIO_INVOKED
@@ -353,8 +354,17 @@ BEGIN
     "A",            ID_COMMAND_AUTO_SET,    VIRTKEY, SHIFT, CONTROL, NOINVERT
     VK_ESCAPE,      ID_COMMAND_FULLSCREEN_EXIT, VIRTKEY, NOINVERT
     VK_RETURN,      ID_COMMAND_FULLSCREEN_TOGGLE, VIRTKEY, ALT, NOINVERT
+    "I",            ID_COMMAND_TOGGLE_STATS_OVERLAY, VIRTKEY, CONTROL, NOINVERT
     "P",            ID_COMMAND_PQ_SET,      VIRTKEY, SHIFT, CONTROL, NOINVERT
+    "R",            ID_COMMAND_RENDERER_RESTART, VIRTKEY,SHIFT, NOINVERT
     "R",            ID_COMMAND_RENDERER_RESET, VIRTKEY, NOINVERT
+    "1",            ID_COMMAND_CAPTURE_1,   VIRTKEY, CONTROL, NOINVERT
+    "2",            ID_COMMAND_CAPTURE_2,   VIRTKEY, CONTROL, NOINVERT
+    "3",            ID_COMMAND_CAPTURE_3,   VIRTKEY, CONTROL, NOINVERT
+    "4",            ID_COMMAND_CAPTURE_4,   VIRTKEY, CONTROL, NOINVERT
+    "V",            ID_COMMAND_VC_NONE,     VIRTKEY, NOINVERT
+    "V",            ID_COMMAND_VC_P010,     VIRTKEY, SHIFT, NOINVERT
+    
 END
 
 
@@ -384,7 +394,7 @@ BEGIN
             VALUE "FileDescription", "VideoProcessor main executable"
             VALUE "FileVersion", "0.0.0.0"
             VALUE "InternalName", "VideoProcessor.exe"
-            VALUE "LegalCopyright", "Copyright © 2021 Dennis Fleurbaaij."
+            VALUE "LegalCopyright", "Copyright Â© 2021 Dennis Fleurbaaij."
             VALUE "OriginalFilename", "VideoProcessor.exe"
             VALUE "ProductName", "VideoProcessor"
             VALUE "ProductVersion", "0.0.0.0"

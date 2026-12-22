@@ -1,0 +1,39 @@
+{
+  "native_capture": "C:\\Users\\bslac\\Documents\\ChatGPT\\VP Low Priority\\native-jacket\\live-buffer-00.v210",
+  "sha256": "828af948c37e1eb6fd737fc3e9479ffde4ed47e3815e10edb719f395fc265dde",
+  "width": 3840,
+  "height": 2160,
+  "stride": 10240,
+  "format": "v210 BT.2020 PQ",
+  "capture_method": "Read-only extraction of aligned native video buffers from running VP; no restart for the qualifying capture",
+  "live_match": "1358,1794-1618,1894; components=23; picture=276-1884",
+  "baseline": "detected=1 lines=1 bounds=1358,1794-1618,1894 reason=detected components=23",
+  "fixed": "detected=0 lines=0 bounds=0,0-0,0 reason=no-backed-anchor components=23",
+  "cause": "Picture-only shadow fragments satisfied a learned dim core and borrowed one-sided contrast from the letterbox boundary. Neither component had physical bar ink.",
+  "change": "Require a bounded bright stroke with opposing dark samples inside measured picture rows for picture-only nominations. Preserve native thin-core recovery and physical bar-ink proof.",
+  "fixture": "src/VideoProcessor-Test/fixtures/jacket-shadow-yuv422.bin",
+  "fixture_sha256": "09cee733ce7b9ecbb61054554410564f1f1165b984282b8dd9c0b87c5a3b1a72",
+  "positive_controls": "8/8 recorded starfield caption replays retain identical bounds",
+  "build": "x64 Release solution succeeded",
+  "source_worktree": "E:\\codex\\videoprocessor\\subtitle-native-jacket-20261009",
+  "source_base": "73953a364058b1cf6e5875dfc62e32df4e3bdcd5",
+  "deployed": false,
+  "qualification": "Exact native replay confirmed; all 2371 native tests passed in 5.83 minutes, including permanent jacket regression (8 mirrored/phase variants). Live qualification of the new fix remains outstanding; not deployed.",
+  "build_hashes": [
+    {
+      "Path": "E:\\codex\\videoprocessor\\subtitle-native-jacket-20261009\\x64\\Release\\VideoProcessor-GUI.exe",
+      "Hash": "5D812E2DD5C61E78C66659B63B13C44B57F8BAF19ADBBD93DC940EF49CDFA952"
+    },
+    {
+      "Path": "E:\\codex\\videoprocessor\\subtitle-native-jacket-20261009\\x64\\Release\\vprenderer\\VideoProcessorVPRenderer.dll",
+      "Hash": "1E41E8EA19992479FE45244B21CDF771C4FA996E4796435B7A82B68107FD3439"
+    }
+  ],
+  "detector_sha256": "E0876CE172B2E4DF358BCB2EB98D1D9121A85ED486817B1D58F59E386303D77B",
+  "tests": {
+    "total": 2371,
+    "trx_sha256": "62529059FAF44BDEC54F79AB91637E35F5F308851DBA9C1D3AC689F10067672C",
+    "passed": 2371,
+    "failed": 0
+  }
+}
