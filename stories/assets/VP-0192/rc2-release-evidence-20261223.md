@@ -1,12 +1,12 @@
-# VideoProcessor 2.0 RC2 prerelease • December 23, 2026
+# VideoProcessor 2.0 RC2 standard release • December 23, 2026
 
-[PR #313](https://github.com/billslack2/videoprocessor/pull/313) merged into the GitHub default branch, `v2.0.20-beta`. The [published prerelease](https://github.com/billslack2/videoprocessor/releases/tag/2.0-beta-rc2) targets [45cb4dc42560c1bb3ff741799a17be11df5418ce](https://github.com/billslack2/videoprocessor/commit/45cb4dc42560c1bb3ff741799a17be11df5418ce). Its verified tag is `2.0-beta-rc2`. Published December 23, 2026 at 23:54 UTC. GitHub Latest remains 1.4-rc6-magewell-20261029. The active installation and story states are unchanged.
+[PR #313](https://github.com/billslack2/videoprocessor/pull/313) merged into the GitHub default branch, `v2.0.20-beta`. The [standard GitHub release](https://github.com/billslack2/videoprocessor/releases/tag/2.0-beta-rc2) targets [45cb4dc42560c1bb3ff741799a17be11df5418ce](https://github.com/billslack2/videoprocessor/commit/45cb4dc42560c1bb3ff741799a17be11df5418ce). Its verified tag is `2.0-beta-rc2`. Published December 23, 2026 at 23:54 UTC. Promoted to GitHub Latest on December 23, 2026. All five public downloads were verified again after promotion. The tag and package hashes are unchanged. The active installation and story states are unchanged.
 
 ## Package verification
 
 Both x64 Release installers use version 2.0.0-rc2 and beta update sequence 20261223221034. The release used v143 / MSVC 14.44.35207, Qt 6.8.3 and Inno Setup 6.7.3. Both updater assemblies validated the signed metadata, package URLs and installed manifests. The signature expires on March 23, 2027 at 23:45 UTC. The Windows installers and applications lack publisher signatures.
 
-All five public downloads and GitHub asset digests matched the local SHA-256 values. Both packaged updaters verified the metadata downloaded from the public release. Eligible Beta installations can discover RC2. Stable installations remain on the stable channel.
+All five public downloads and GitHub asset digests matched the local SHA-256 values. Both packaged updaters verified the metadata downloaded from the public release. Eligible Beta installations can discover RC2. The signed metadata still specifies Beta, so VP does not offer this build to Stable subscribers.
 
 | Public asset | Bytes | SHA-256 |
 | --- | ---: | --- |
